@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MinRatee - Apps & Notes Hub</title>
+
+<style>
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Arial, sans-serif;
+}
+
+body{
+background:#0f172a;
+color:white;
+overflow-x:hidden;
+}
+
+/* Sidebar */
+.sidebar{
+position:fixed;
+left:0;
+top:0;
+height:100%;
+width:260px;
+background:#111827;
+padding:20px;
+transform:translateX(-100%);
+transition:0.4s;
+z-index:1000;
+}
+
+.sidebar.active{
+transform:translateX(0);
+}
+
+.sidebar h2{
+margin-bottom:20px;
+color:#38bdf8;
+}
+
+.sidebar a{
+display:block;
+padding:12px;
+margin:8px 0;
+color:white;
+text-decoration:none;
+border-radius:8px;
+transition:0.3s;
+}
+
+.sidebar a:hover{
+background:#1f2937;
+}
+
+/* Menu button */
+.menu-btn{
+position:fixed;
+top:15px;
+left:15px;
+background:#38bdf8;
+border:none;
+padding:10px 15px;
+cursor:pointer;
+border-radius:8px;
+z-index:1100;
+}
+
+/* Main content */
+.content{
+margin-left:0;
+padding:20px;
+transition:0.4s;
+}
+
+.hero{
+height:80vh;
+display:flex;
+flex-direction:column;
+justify-content:center;
+align-items:center;
+text-align:center;
+}
+
+.hero h1{
+font-size:3rem;
+color:#38bdf8;
+}
+
+.hero p{
+margin-top:10px;
+opacity:0.8;
+max-width:600px;
+}
+
+.btn{
+margin-top:20px;
+padding:12px 20px;
+background:#38bdf8;
+border:none;
+border-radius:8px;
+cursor:pointer;
+color:black;
+font-weight:bold;
+transition:0.3s;
+}
+
+.btn:hover{
+transform:scale(1.05);
+}
+
+/* sections */
+section{
+padding:60px 20px;
+}
+
+.card{
+background:#1f2937;
+padding:20px;
+border-radius:12px;
+margin-top:15px;
+}
+
+/* footer */
+footer{
+text-align:center;
+padding:20px;
+background:#0b1220;
+margin-top:40px;
+}
+
+/* back to top */
+#topBtn{
+position:fixed;
+bottom:20px;
+right:20px;
+padding:10px 15px;
+border:none;
+background:#38bdf8;
+color:black;
+border-radius:8px;
+cursor:pointer;
+display:none;
+}
+</style>
+</head>
+
+<body>
+
+<button class="menu-btn" onclick="toggleMenu()">☰ Menu</button>
+
+<div class="sidebar" id="sidebar">
+<h2>MinRatee</h2>
+
+<a href="#home">Home</a>
+<a href="#apps">Applications</a>
+<a href="#about">About</a>
+<a href="#privacy">Privacy Policy</a>
+</div>
+
+<div class="content">
+
+<!-- HOME -->
+<section id="home" class="hero">
+<h1>MinRatee</h1>
+<p>Your hub for smart apps, notes tools, and future digital solutions. Simple. Fast. Powerful.</p>
+<button class="btn" onclick="scrollToSection('apps')">Explore Apps</button>
+</section>
+
+<!-- APPS -->
+<section id="apps">
+<h2>Applications</h2>
+
+<div class="card">
+<h3>Notes App</h3>
+<p>Secure and fast notes application with backup, search, favorites, and more.</p>
+</div>
+
+<div class="card">
+<h3>More Apps Coming Soon</h3>
+<p>We are building new tools and utilities for productivity and daily life.</p>
+</div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+<h2>About</h2>
+<div class="card">
+<p>
+MinRatee is a growing platform focused on building useful digital tools,
+mobile applications, and smart solutions designed to improve productivity and user experience.
+</p>
+</div>
+</section>
+
+<!-- PRIVACY -->
+<section id="privacy">
+<h2>Privacy Policy</h2>
+<div class="card">
+<p><strong>Last updated:</strong> 2026</p>
+
+<p>
+We respect your privacy. This website does not collect personal data unless explicitly provided by the user.
+</p>
+
+<p>
+Our applications may use local storage to save user preferences and data such as notes or settings.
+No data is sold or shared with third parties.
+</p>
+
+<p>
+Some apps may use third-party services (such as ads or analytics) which may collect anonymized data
+to improve performance and user experience.
+</p>
+
+<p>
+If you have any questions about privacy, you can contact us through the website in future updates.
+</p>
+</div>
+</section>
+
+<footer>
+<p>© 2026 MinRatee. All rights reserved.</p>
+</footer>
+
+</div>
+
+<button id="topBtn" onclick="topFunction()">↑</button>
+
+<script>
+const sidebar = document.getElementById("sidebar");
+
+function toggleMenu(){
+sidebar.classList.toggle("active");
+}
+
+function scrollToSection(id){
+document.getElementById(id).scrollIntoView({behavior:"smooth"});
+}
+
+window.onscroll = function(){
+let btn = document.getElementById("topBtn");
+if(document.documentElement.scrollTop > 300){
+btn.style.display = "block";
+}else{
+btn.style.display = "none";
+}
+}
+
+function topFunction(){
+window.scrollTo({top:0, behavior:"smooth"});
+}
+</script>
+
+</body>
+</html>
